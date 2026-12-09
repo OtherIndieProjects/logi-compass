@@ -1,0 +1,458 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] /Count 8 >>endobj
+3 0 obj<< /Length 2787 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass API) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (1 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F2 11 Tf (Guía de la API - Logi Compass \(Servidor\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Producto: AAA Logistics Studio / Logi Compass) Tj
+0 -13 Td /F1 10 Tf (Versión API: v1 · superficie interna /api/v1/internal) Tj
+0 -13 Td /F1 10 Tf (Fecha: 2026-12-08 \(Europe/Madrid\) · Release 1.4.0) Tj
+0 -13 Td /F1 10 Tf (OpenAPI: http://127.0.0.1:5088/openapi/v1.json \(documento curado del núcleo; fuente) Tj
+0 -13 Td /F1 10 Tf (src/AAALogistics.Host/openapi/v1.json\)) Tj
+0 -13 Td /F1 10 Tf (UI interactiva \(Scalar\): http://127.0.0.1:5088/scalar) Tj
+0 -13 Td /F1 10 Tf (Contratos C#: src/AAALogistics.Contracts/ApiRoutes.cs \(catálogo completo de rutas\)) Tj
+0 -13 Td /F1 10 Tf (Marca \(UI/PDF\): GET/PUT /api/v1/internal/branding \(+ /branding/logo\) - distinto de) Tj
+0 -13 Td /F1 10 Tf (issuer-fiscal) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Esta guía documenta la API completa del Servidor para clientes oficiales \(Avalonia\) y apps) Tj
+0 -13 Td /F1 10 Tf (propias \(GestionAlmacenProductos, GestionAlmacenVehiculos, futuros GestionAlmacen*\).) Tj
+0 -13 Td /F1 10 Tf (Ver también: crear-app-logi-compass.md\(./crear-app-logi-compass.md\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (1. Arquitectura) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Pieza  Rol) Tj
+0 -13 Td /F1 10 Tf (Servidor \(AAALogistics.Server\)  Minimal API + JWT + PostgreSQL. Dos listeners.) Tj
+0 -13 Td /F1 10 Tf (Puerto interno \(defecto 5088\)  /api/v1/internal/, /health/, /openapi/, /scalar/, hub SignalR) Tj
+0 -13 Td /F1 10 Tf (Puerto portal \(defecto 5089\)  Solo /api/v1/portal/ + health \(B2B clientes\). Sin /hubs/*,) Tj
+0 -13 Td /F1 10 Tf (OpenAPI ni Scalar.) Tj
+0 -13 Td /F1 10 Tf (Cliente Avalonia  App de oficina/RF oficial) Tj
+0 -13 Td /F1 10 Tf (App personalizada  Cualquier HTTP client contra el mismo Servidor) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Base URL típica en este PC:) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (http://127.0.0.1:5088) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (2. Autenticación) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Login) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (POST /api/v1/internal/auth/login) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf ({) Tj
+0 -13 Td /F1 10 Tf (  "userName": "admin",) Tj
+0 -13 Td /F1 10 Tf (  "password": "........") Tj
+0 -13 Td /F1 10 Tf (}) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Respuesta \(simplificada\): accessToken, refreshToken, permisos/roles.) Tj
+0 -13 Td /F1 10 Tf (Usar en cabecera:) Tj
+0 -13 Td /F1 10 Tf () Tj
+ET
+
+endstream
+endobj
+4 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 3 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+5 0 obj<< /Length 2903 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass API) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (2 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (Authorization: Bearer <accessToken>) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Refresh / logout) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (- POST /api/v1/internal/auth/refresh) Tj
+0 -13 Td /F1 10 Tf (- POST /api/v1/internal/auth/logout) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Autenticación \(sin TOTP\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (El producto usa usuario + contraseña + rangos/permisos. No hay autenticador TOTP ni step-up) Tj
+0 -13 Td /F1 10 Tf (de aplicación.) Tj
+0 -13 Td /F1 10 Tf (Los antiguos endpoints /auth/2fa/* y /auth/step-up responden con códigos) Tj
+0 -13 Td /F1 10 Tf (AAA-AUTH-2FA-REMOVED / AAA-AUTH-STEPUP-REMOVED.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Errores) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Problemas en application/problem+json con extensión code \(AAA-...\) y traceId.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (HTTP  Significado) Tj
+0 -13 Td /F1 10 Tf (401  Sin token / inválido) Tj
+0 -13 Td /F1 10 Tf (403  Sin permiso) Tj
+0 -13 Td /F1 10 Tf (404  Recurso inexistente) Tj
+0 -13 Td /F1 10 Tf (409  Conflicto \(p. ej. número duplicado\)) Tj
+0 -13 Td /F1 10 Tf (429  Rate limit auth) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (3. Permisos \(RBAC\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Los endpoints usan políticas AppPermissions.* \(p. ej. Stock.Read, SalesOrder.Create,) Tj
+0 -13 Td /F1 10 Tf (GoodsReceipt.Post, Invoice.Issue\).) Tj
+0 -13 Td /F1 10 Tf (Tras login, consultar GET /api/v1/internal/me para la lista efectiva.) Tj
+0 -13 Td /F1 10 Tf (Rangos de usuario \(Admin/Ventas/Almacén/...\) se administran en Cuentas; una app debe ocultar) Tj
+0 -13 Td /F1 10 Tf (acciones sin permiso.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (3.1 Ámbito de planta) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Un usuario que no es administrador solo opera los almacenes de su planta \(o de su sociedad,) Tj
+0 -13 Td /F1 10 Tf (si no tiene planta concreta\). Sin planta ni sociedad, GET /deliveries y GET /goods-receipts) Tj
+0 -13 Td /F1 10 Tf (responden lista vacía. Unirse a la preparación, marcarla preparada, ver el picking o) Tj
+0 -13 Td /F1 10 Tf (confirmarlo sobre un pedido de otra planta responde AAA-SCOPE-0001.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (POST /warehouses sin planta asignada responde AAA-SCOPE-0001, salvo el administrador.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (La apertura de stock \(tipo Opening\) exige el permiso de importación de apertura. Un ajuste) Tj
+0 -13 Td /F1 10 Tf (normal no la sustituye \(AAA-ADJUSTMENT-0004\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Un recuento con el mismo material repetido responde AAA-COUNT-0008.) Tj
+ET
+
+endstream
+endobj
+6 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+7 0 obj<< /Length 3094 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass API) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (3 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Completar una orden de fabricación descuenta los componentes y da de alta el terminado en el) Tj
+0 -13 Td /F1 10 Tf (mismo apunte, una sola vez.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (El contraste de tres vías rechaza una factura sin líneas \(AAA-STU-0213\). Contabilizar dos) Tj
+0 -13 Td /F1 10 Tf (veces la misma factura de proveedor responde AAA-STU-0313.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4. Mapa de dominios \(API completa\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.1 Auth e identidad) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Método  Ruta  Notas) Tj
+0 -13 Td /F1 10 Tf (POST  /auth/login  JWT) Tj
+0 -13 Td /F1 10 Tf (POST  /auth/refresh  ) Tj
+0 -13 Td /F1 10 Tf (POST  /auth/logout  ) Tj
+0 -13 Td /F1 10 Tf (POST  /auth/change-password  ) Tj
+0 -13 Td /F1 10 Tf (GET  /me  Usuario + permisos) Tj
+0 -13 Td /F1 10 Tf (GET/POST  /users  Alta trabajadores \(Admin\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Prefijo real: /api/v1/internal.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.2 Maestros) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Recurso  Rutas clave) Tj
+0 -13 Td /F1 10 Tf (UdM  GET/POST /units, ensure-defaults) Tj
+0 -13 Td /F1 10 Tf (Materiales  GET/POST/PUT /materials, lots, deletion-requests; campos opcionales) Tj
+0 -13 Td /F1 10 Tf (commodityCode, countryOfOrigin) Tj
+0 -13 Td /F1 10 Tf (Códigos de barras GS1  GET/POST /materials/{id}/barcodes, DELETE) Tj
+0 -13 Td /F1 10 Tf (/materials/{id}/barcodes/{barcodeId} ? MaterialBarcodeResponse) Tj
+0 -13 Td /F1 10 Tf (Etiquetas PNG \(simbología\)  GET /labels.png?format=ean13\\  itf14\\  code128\\  qr\\) Tj
+0 -13 Td /F1 10 Tf (datamatrix&value=... \(+ opc. width, height, dpi\)) Tj
+0 -13 Td /F1 10 Tf (Etiqueta global material  GET /materials/{id}/label.png y .../label.json \(estilos GS1 +) Tj
+0 -13 Td /F1 10 Tf (orientación + fit-to-media\)) Tj
+0 -13 Td /F1 10 Tf (Almacenes  GET/POST/PUT/DELETE /warehouses, GET /warehouses/{id} - query ?siteKind=Almacen\\) Tj
+0 -13 Td /F1 10 Tf (Campa\\  Nave\\  Generic, ?activeOnly=true \(solo activos; defecto false\)) Tj
+0 -13 Td /F1 10 Tf (Ciclo de vida maestros  GET /masters/lifecycle/warehouses/{id} y .../locations/{id} - exists,) Tj
+0 -13 Td /F1 10 Tf (lifecycleStatus, lifecycleLabel \(auditoría\)) Tj
+0 -13 Td /F1 10 Tf (Proveedores / clientes  /suppliers, /customers) Tj
+0 -13 Td /F1 10 Tf (Ubicaciones  GET/POST/PUT/DELETE /warehouses/{warehouseId}/locations/{locationId}) Tj
+0 -13 Td /F1 10 Tf (Rangos numeración docs  GET/PUT /document-number-ranges) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.2.1 GS1 / RF para apps de almacén) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Método  Ruta  Notas) Tj
+0 -13 Td /F1 10 Tf (POST  /rf/scan  Body { "code": "..." } ? RfScanResponseDto \(kind, gtin, gtin14, lot, expiry,) Tj
+0 -13 Td /F1 10 Tf (baseUnits, sscc, commodityCode...\)) Tj
+ET
+
+endstream
+endobj
+8 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+9 0 obj<< /Length 3742 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass API) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (4 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (GET  /materials/{id}/barcodes  Lista EAN/DUN/etc. del material) Tj
+0 -13 Td /F1 10 Tf (POST  /materials/{id}/barcodes  Body { "code", "packQuantity" }) Tj
+0 -13 Td /F1 10 Tf (DELETE  /materials/{id}/barcodes/{barcodeId}  Baja de código) Tj
+0 -13 Td /F1 10 Tf (GET  /labels.png  PNG de simbología; formatos: ean8, ean13, upca, itf14, code128, qr,) Tj
+0 -13 Td /F1 10 Tf (datamatrix. Opcional: width, height, dpi \(px / escala\)) Tj
+0 -13 Td /F1 10 Tf (GET  /materials/{id}/label.png  Etiqueta global compuesta \(texto + códigos\). Query:) Tj
+0 -13 Td /F1 10 Tf (style=passport\\  tradeItem\\  casePack\\  logisticsUnit, orientation=portrait\\  landscape,) Tj
+0 -13 Td /F1 10 Tf (widthMm, heightMm, dpi, opc. lotId, sscc, shipFrom, shipTo. Tipografía adaptativa: si no) Tj
+0 -13 Td /F1 10 Tf (cabe ? 422 con recommendedWidthMm/recommendedHeightMm. Cabeceras: X-Label-Style,) Tj
+0 -13 Td /F1 10 Tf (X-Label-Orientation, X-Label-Content-Hash, X-Label-Font-Mm.) Tj
+0 -13 Td /F1 10 Tf (GET  /materials/{id}/label.json  Mismo contrato de datos \(campos + símbolos\) sin rasterizar;) Tj
+0 -13 Td /F1 10 Tf (útil para auditoría o clientes que compongan localmente.) Tj
+0 -13 Td /F1 10 Tf (GET  /warehouses?siteKind=Almacen  Filtra campas vs almacenes de producto) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Estilos globales \(GS1 Logistic Label Guideline\):) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (- passport - ficha de almacén: todos los campos rellenados \(nombre, código, UoM, EAN,) Tj
+0 -13 Td /F1 10 Tf (DUN/pack, HS, origen, lote...\).) Tj
+0 -13 Td /F1 10 Tf (- tradeItem - unidad de venta \(requiere GTIN 8/12/13\).) Tj
+0 -13 Td /F1 10 Tf (- casePack - caja/outer \(requiere GTIN-14 / ITF-14\).) Tj
+0 -13 Td /F1 10 Tf (- logisticsUnit - unidad logística: bloques GS1; SSCC \(AI 00\) siempre el código inferior;) Tj
+0 -13 Td /F1 10 Tf (landscape = texto izq. / códigos der.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Apps tipo GestionAlmacenProductos usan SiteKind=Almacen + scan/barcodes;) Tj
+0 -13 Td /F1 10 Tf (GestionAlmacenVehiculos suele usar SiteKind=Campa \(sin barcodes\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Desactivar vs eliminar almacén) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (- Desactivar: PUT /warehouses/{id} con { "isActive": false } - el maestro sigue visible;) Tj
+0 -13 Td /F1 10 Tf (lifecycleStatus=Deactivated; no admite nuevas ubicaciones ni operaciones que exijan almacén) Tj
+0 -13 Td /F1 10 Tf (activo.) Tj
+0 -13 Td /F1 10 Tf (- Eliminar: DELETE /warehouses/{id} - tombstone \(Deleted, oculto del listado\); exige stock) Tj
+0 -13 Td /F1 10 Tf (cero, sin reservas ni referencias bloqueantes; permiso Warehouse.Manage. El step-up TOTP) Tj
+0 -13 Td /F1 10 Tf (está retirado. Para comprobar un Id tras borrado, use GET) Tj
+0 -13 Td /F1 10 Tf (/masters/lifecycle/warehouses/{id}.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.3 Compras \(MM\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Flujo  Rutas) Tj
+0 -13 Td /F1 10 Tf (Pedido compra  GET/POST /purchase-orders, cancel-open, close, {id}/pdf) Tj
+0 -13 Td /F1 10 Tf (Recepción \(GR\)  POST /goods-receipts/post, GET /goods-receipts, {id}/pdf) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.4 Ventas y presupuestos \(SD\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Flujo  Rutas) Tj
+0 -13 Td /F1 10 Tf (Presupuestos  GET/POST /quotes, send/accept/reject, {id}/pdf) Tj
+0 -13 Td /F1 10 Tf (Pedidos venta  GET/POST /sales-orders, confirm/cancel/close/reject, {id}/pdf) Tj
+0 -13 Td /F1 10 Tf (Preparación  /sales-orders/{id}/prep... \(join/leave/picks/mark-prepared\)) Tj
+ET
+
+endstream
+endobj
+10 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+11 0 obj<< /Length 2956 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass API) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (5 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (Entrega \(DN/PGI\)  POST /deliveries/post, GET /deliveries, {id}/pdf, packing-list) Tj
+0 -13 Td /F1 10 Tf (HU / SSCC  /handling-units) Tj
+0 -13 Td /F1 10 Tf (Devoluciones  /sales-returns/post) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.5 Inventario / RF \(IM+WM\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Flujo  Rutas) Tj
+0 -13 Td /F1 10 Tf (Stock  GET /stock, below-minimum, reconcile) Tj
+0 -13 Td /F1 10 Tf (Movimientos  GET /stock/movements, reverse) Tj
+0 -13 Td /F1 10 Tf (Transfer / putaway / ajuste  .../transfers/post, putaway, adjustments) Tj
+0 -13 Td /F1 10 Tf (Conteos  /stock/counts + post) Tj
+0 -13 Td /F1 10 Tf (RF scan  POST /rf/scan \(ver §4.2.1\)) Tj
+0 -13 Td /F1 10 Tf (SignalR  hub /hubs/operations) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Apertura y recuento, solo raíz. El ajuste Opening se rechaza si ya existe un movimiento de) Tj
+0 -13 Td /F1 10 Tf (ese material en el almacén, o si hay saldo Available con cantidad mayor que cero en) Tj
+0 -13 Td /F1 10 Tf (cualquier ubicación. POST /stock/counts y su contabilización se rechazan si el material) Tj
+0 -13 Td /F1 10 Tf (tiene cantidad fuera de la ubicación raíz \(Kind = Root, o código DEFAULT\) o con lote. El) Tj
+0 -13 Td /F1 10 Tf (recuento solo cuadra la raíz sin lote.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.6 Facturación \(FI\) e identidad empresa) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Flujo  Rutas) Tj
+0 -13 Td /F1 10 Tf (Emisor \(mi empresa\)  GET/PUT /issuer-fiscal \(+ sellos PNG\)) Tj
+0 -13 Td /F1 10 Tf (Facturas  GET/POST /invoices, {id}/pdf, rectify) Tj
+0 -13 Td /F1 10 Tf (Series  por código en emisión) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.7 Oficina / transporte) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Flujo  Rutas) Tj
+0 -13 Td /F1 10 Tf (Transportistas  /carriers) Tj
+0 -13 Td /F1 10 Tf (CMR  POST/GET /cmr, {id}/pdf) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.8 Informes y auditoría) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Flujo  Rutas) Tj
+0 -13 Td /F1 10 Tf (Pedidos por estado / OTIF / stock PDF  /reports/...) Tj
+0 -13 Td /F1 10 Tf (Auditoría  /audit/entries, export, verify, checkpoints, retention) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.9 Chat multi-app \(mediador Logi\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Historial en Postgres; tiempo real por SignalR. Las apps \(Productos, Vehículos, ...\) solo) Tj
+0 -13 Td /F1 10 Tf (hablan con el Servidor \(VPS o lab\); no hay P2P.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Método  Ruta  Notas) Tj
+0 -13 Td /F1 10 Tf (GET  /chat/channels  Global + dept + DMs del usuario \(Chat.Read\)) Tj
+0 -13 Td /F1 10 Tf (POST  /chat/direct  Body { "otherUserId" } ? canal DM) Tj
+0 -13 Td /F1 10 Tf (GET  /chat/channels/{id}/messages  ?beforeUtc=&take= historial) Tj
+ET
+
+endstream
+endobj
+12 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+13 0 obj<< /Length 2894 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass API) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (6 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (POST  /chat/channels/{id}/messages  Body { "body", "clientApp?" } \(Chat.Post\)) Tj
+0 -13 Td /F1 10 Tf (POST  /chat/channels/{id}/read  Marca leído) Tj
+0 -13 Td /F1 10 Tf (Hub  /hubs/chat  SubscribeChannel / UnsubscribeChannel; evento chatMessage) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Canales de sistema sembrados: global, dept:productos, dept:vehiculos, dept:ventas. Los DM) Tj
+0 -13 Td /F1 10 Tf (exigen membresía también en el hub \(SubscribeChannel\).) Tj
+0 -13 Td /F1 10 Tf (clientApp en el body del mensaje distingue el origen \(p. ej. productos, vehiculos, ventas\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (JWT en hub: cabecera Bearer o query access_token \(WebSockets\). Puerto interno \(5088\) permite) Tj
+0 -13 Td /F1 10 Tf (/hubs/*.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.10 Portal B2B) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Puerto 5089, prefijo /api/v1/portal: login, catálogo, pedidos cliente, registro.) Tj
+0 -13 Td /F1 10 Tf (No mezclar tokens internal/portal \(audiencias JWT distintas\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (4.11 Studio / Lab / integraciones) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Prefijo /api/v1/internal/studio/... y rutas de appendix/industriales: precios, RMA, BOM, FI) Tj
+0 -13 Td /F1 10 Tf (journal, aging, SAP OData mock, etc. Útiles para ampliaciones; el núcleo almacén/oficina no) Tj
+0 -13 Td /F1 10 Tf (las requiere.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (5. Flujos típicos \(curl\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Sustituya TOKEN y GUIDs.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (5.1 Login + stock) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (curl -s -X POST http://127.0.0.1:5088/api/v1/internal/auth/login \\) Tj
+0 -13 Td /F1 10 Tf (  -H "Content-Type: application/json" \\) Tj
+0 -13 Td /F1 10 Tf (  -d "{\\"userName\\":\\"admin\\",\\"password\\":\\"SECRETO\\"}") Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (curl -s http://127.0.0.1:5088/api/v1/internal/stock \\) Tj
+0 -13 Td /F1 10 Tf (  -H "Authorization: Bearer TOKEN") Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (5.2 Pedido venta ? prep ? entrega) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. POST /sales-orders con lines \(materialId, quantity\)) Tj
+0 -13 Td /F1 10 Tf (2. POST /sales-orders/{id}/confirm) Tj
+0 -13 Td /F1 10 Tf (3. Prep: join + confirm picks + mark-prepared) Tj
+0 -13 Td /F1 10 Tf (4. POST /deliveries/post \(solo si estado Preparado / Parcial\)) Tj
+0 -13 Td /F1 10 Tf (5. GET /deliveries/{id}/pdf) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (5.3 Compra ? recepción ? PDF GR) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. POST /purchase-orders) Tj
+ET
+
+endstream
+endobj
+14 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+15 0 obj<< /Length 2836 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass API) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (7 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (2. POST /goods-receipts/post) Tj
+0 -13 Td /F1 10 Tf (3. GET /goods-receipts?purchaseOrderId=...) Tj
+0 -13 Td /F1 10 Tf (4. GET /goods-receipts/{id}/pdf) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (5.4 Factura con datos de mi empresa) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. PUT /issuer-fiscal \(razón social + CIF obligatorios\)) Tj
+0 -13 Td /F1 10 Tf (2. POST /invoices con líneas) Tj
+0 -13 Td /F1 10 Tf (3. GET /invoices/{id}/pdf \(incluye QR Verifactu LocalChain\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (6. Idempotencia y posting) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Operaciones críticas de stock, entrega, factura y confirmación de pedido exigen cabecera) Tj
+0 -13 Td /F1 10 Tf (Idempotency-Key. La cabecera admite hasta 200 caracteres, pero el servidor guarda) Tj
+0 -13 Td /F1 10 Tf ({userId:N}:{clave} \(32 hexadecimales del usuario, dos puntos y la clave\) en una columna de) Tj
+0 -13 Td /F1 10 Tf (200. El máximo efectivo de la clave enviada es 167 caracteres; por encima responde) Tj
+0 -13 Td /F1 10 Tf (AAA-IDEMPOTENCY-0001.) Tj
+0 -13 Td /F1 10 Tf (Los clientes satélite y la oficina Avalonia envían una key por acción de negocio \(y una) Tj
+0 -13 Td /F1 10 Tf (distinta por cada POST interno del flujo\). La UI confirma mutaciones irreversibles y bloquea) Tj
+0 -13 Td /F1 10 Tf (el botón mientras vuela la petición \(anti doble clic / timeout\). Si falta la clave, el) Tj
+0 -13 Td /F1 10 Tf (cliente no inventa una nueva.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (7. OpenAPI / Scalar) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Con el Servidor en marcha \(puerto interno\):) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Abrir http://127.0.0.1:5088/scalar) Tj
+0 -13 Td /F1 10 Tf (2. JSON crudo: http://127.0.0.1:5088/openapi/v1.json) Tj
+0 -13 Td /F1 10 Tf (3. Authorize ? pegar Bearer token del login) Tj
+0 -13 Td /F1 10 Tf (4. Probar endpoints) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Documentación humana \(esta guía\) + OpenAPI generado desde Minimal API = fuente de verdad) Tj
+0 -13 Td /F1 10 Tf (operativa.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (8. Qué no es esta API) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (- No GraphQL / gRPC.) Tj
+0 -13 Td /F1 10 Tf (- No sustituye el Cliente Avalonia: lo complementa.) Tj
+0 -13 Td /F1 10 Tf (- Verifactu AEAT online no está; modo LocalChain + SIF/QR en PDF.) Tj
+0 -13 Td /F1 10 Tf (- No publicar a GitHub.com sin orden explícita de Jose.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+ET
+
+endstream
+endobj
+16 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+17 0 obj<< /Length 673 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass API) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (8 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (9. Referencias en el repo) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Archivo  Contenido) Tj
+0 -13 Td /F1 10 Tf (docs/es/api-guia.md  Esta guía) Tj
+0 -13 Td /F1 10 Tf (docs/es/crear-app-logi-compass.md  Cómo montar una app tipo Kngloo) Tj
+0 -13 Td /F1 10 Tf (docs/Guia-Logi-Compass.pdf  Manual de usuario oficina) Tj
+0 -13 Td /F1 10 Tf (src/AAALogistics.Contracts/ApiRoutes.cs  Constantes de rutas) Tj
+0 -13 Td /F1 10 Tf (LogiCompass Servidor  Publish local This PC) Tj
+0 -13 Td /F1 10 Tf () Tj
+ET
+
+endstream
+endobj
+18 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+19 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>endobj
+20 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000158 00000 n 
+0000002995 00000 n 
+0000003131 00000 n 
+0000006084 00000 n 
+0000006220 00000 n 
+0000009364 00000 n 
+0000009500 00000 n 
+0000013292 00000 n 
+0000013429 00000 n 
+0000016436 00000 n 
+0000016574 00000 n 
+0000019519 00000 n 
+0000019657 00000 n 
+0000022544 00000 n 
+0000022682 00000 n 
+0000023405 00000 n 
+0000023543 00000 n 
+0000023639 00000 n 
+trailer<< /Size 21 /Root 1 0 R >>
+startxref
+23740
+%%EOF

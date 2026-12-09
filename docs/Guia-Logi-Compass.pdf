@@ -1,0 +1,469 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] /Count 8 >>endobj
+3 0 obj<< /Length 2783 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (1 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F2 11 Tf (Guía AAA Logistics Studio - Manual para novatos \(v1.12\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Fecha: 2026-12-08 \(Europe/Madrid\)) Tj
+0 -13 Td /F1 10 Tf (Producto: AAA Logistics Studio \(Logi Compass = brújula logística; cliente Avalonia +) Tj
+0 -13 Td /F1 10 Tf (servidor Host\)) Tj
+0 -13 Td /F1 10 Tf (Público: quien no sabe logística ni el programa.) Tj
+0 -13 Td /F1 10 Tf (Fuente: docs/es/Guia-Logi-Compass.md · PDF: docs/Guia-Logi-Compass.pdf) Tj
+0 -13 Td /F1 10 Tf (SAP vs menús: docs/es/sap-vs-logi-compass.md) Tj
+0 -13 Td /F1 10 Tf (App almacén productos: GestionAlmacenProductos \(mapa/ubicar EAN-DUN; guía propia en ese) Tj
+0 -13 Td /F1 10 Tf (repo\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (UI amigable: verbo+objeto, \(i\) en acciones críticas, desplegables código+nombre, sin TOTP.) Tj
+0 -13 Td /F1 10 Tf (Menú ALMACÉN incluye Inventario, Preparación \(picking oficina\), Almacén RF \(escaneo GS1\),) Tj
+0 -13 Td /F1 10 Tf (Oficina/CMR y Lab.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Índice) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Antes de empezar\(#a-antes-de-empezar\)) Tj
+0 -13 Td /F1 10 Tf (2. Glosario\(#b-glosario\)) Tj
+0 -13 Td /F1 10 Tf (3. Flujo SAP vs Logi \(corto\)\(#b2-flujo-sap-vs-logi-corto\)) Tj
+0 -13 Td /F1 10 Tf (4. Códigos GS1 \(EAN, DUN, SSCC\)\(#b3-códigos-gs1-ean-dun-sscc\)) Tj
+0 -13 Td /F1 10 Tf (5. Barra superior\(#c0-barra-superior\)) Tj
+0 -13 Td /F1 10 Tf (6. Menús uno a uno\(#c-menús-uno-a-uno\)) Tj
+0 -13 Td /F1 10 Tf (7. Flujos de punta a punta\(#d-flujos-de-punta-a-punta\)) Tj
+0 -13 Td /F1 10 Tf (8. Anexo\(#e-anexo\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A. Antes de empezar) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.1 Qué es) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (AAA Logistics Studio es el producto. Logi Compass es el día a día: stock, compras, ventas,) Tj
+0 -13 Td /F1 10 Tf (picking, entregas, facturas y Studio \(precios, MM, FI, PP, QM...\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Pieza  Arranque \(instalación publicada\)) Tj
+0 -13 Td /F1 10 Tf (Servidor  Iniciar Servidor.bat) Tj
+0 -13 Td /F1 10 Tf (Cliente  Iniciar Cliente.bat) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Carpeta típica en este PC: Escritorio ? LogiCompass. Credenciales en LEEME.txt \(no se copian) Tj
+0 -13 Td /F1 10 Tf (aquí\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.2 Arranque) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Arranque Servidor, espere.) Tj
+0 -13 Td /F1 10 Tf (2. Arranque Cliente.) Tj
+ET
+
+endstream
+endobj
+4 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 3 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+5 0 obj<< /Length 3137 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (2 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (3. Login con usuario/contraseña \(como SAP ERP: sin autenticador\).) Tj
+0 -13 Td /F1 10 Tf (4. En Inicio verá solo los menús de su rango. Si falta uno ? SISTEMA ? Cuentas.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Desde código: dotnet run --project src/AAALogistics.Host y cliente AAALogistics.Client.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.3 Primera vez \(cero datos\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Cuentas \(trabajadores\)) Tj
+0 -13 Td /F1 10 Tf (2. Maestros ? Unidades \(o Seed\) ? Materiales ? Proveedores/Clientes ? Almacenes) Tj
+0 -13 Td /F1 10 Tf (3. Ubicaciones \(hasta huecos\)) Tj
+0 -13 Td /F1 10 Tf (4. Inventario apertura *o* primera Compra ? recepción) Tj
+0 -13 Td /F1 10 Tf (5. Ventas \(crear/confirmar\) ? ALMACÉN ? Preparación ? Ventas ? Contabilizar entrega ?) Tj
+0 -13 Td /F1 10 Tf (Facturas / Oficina) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (B. Glosario) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Término  En corto) Tj
+0 -13 Td /F1 10 Tf (Material / UoM  Artículo + unidad \(UN, KG...\).) Tj
+0 -13 Td /F1 10 Tf (Almacén / hueco  Sitio lógico vs sitio físico.) Tj
+0 -13 Td /F1 10 Tf (PO / recepción \(GR\)  Compra; la recepción sube stock.) Tj
+0 -13 Td /F1 10 Tf (Pedido de venta  Demanda del cliente \(VENTAS\).) Tj
+0 -13 Td /F1 10 Tf (Preparación / picking  Recoger mercancía antes de la salida fiscal \(ALMACÉN\).) Tj
+0 -13 Td /F1 10 Tf (Almacén RF  Escaneo en planta \(EAN/DUN/GS1/SSCC\); confirma pick/putaway/conteo.) Tj
+0 -13 Td /F1 10 Tf (Entrega \(DN\) / PGI  Contabilizar entrega: crea albarán y baja stock.) Tj
+0 -13 Td /F1 10 Tf (Factura / CMR  Fiscal vs documento de transporte \(CMR no baja stock\).) Tj
+0 -13 Td /F1 10 Tf (Lote / FEFO  Partida con caducidad; sale primero lo que caduca antes.) Tj
+0 -13 Td /F1 10 Tf (EAN-13  GTIN-13: código de la unidad de consumo.) Tj
+0 -13 Td /F1 10 Tf (DUN-14 / ITF-14  GTIN-14: código de la caja; ITF-14 = simbología \(no existe «EAN-14») Tj
+0 -13 Td /F1 10 Tf (oficial\).) Tj
+0 -13 Td /F1 10 Tf (SSCC  Código de bulto de expedición \(no es el artículo de catálogo\).) Tj
+0 -13 Td /F1 10 Tf (Rango / \(i\)  Paquete de permisos / ayuda contextual.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (B2. Flujo SAP vs Logi \(corto\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Cadena mental SAP ? menú nuestro:) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (SAP  Logi Compass) Tj
+0 -13 Td /F1 10 Tf (Sales order  VENTAS ? Pedidos de venta \(crear/confirmar\)) Tj
+0 -13 Td /F1 10 Tf (Outbound delivery  Nace al Contabilizar entrega \(no hay menú DN aparte\)) Tj
+0 -13 Td /F1 10 Tf (Warehouse pick  ALMACÉN ? Preparación) Tj
+0 -13 Td /F1 10 Tf (RF confirm  ALMACÉN ? Almacén RF) Tj
+0 -13 Td /F1 10 Tf (PGI  Misma Contabilizar entrega \(baja stock\)) Tj
+0 -13 Td /F1 10 Tf (Billing  VENTAS ? Facturas) Tj
+0 -13 Td /F1 10 Tf (IM / stock  ALMACÉN ? Inventario) Tj
+ET
+
+endstream
+endobj
+6 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+7 0 obj<< /Length 3057 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (3 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Preparación = cola/sesión de oficina. Almacén RF = pistola en planta. Ninguno baja stock;) Tj
+0 -13 Td /F1 10 Tf (eso lo hace la entrega en Ventas.) Tj
+0 -13 Td /F1 10 Tf (Detalle: docs/es/sap-vs-logi-compass.md.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (B3. Códigos GS1 \(EAN, DUN, SSCC\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Logi es el registro de identificación. Un material puede tener varios códigos.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Concepto  Para qué sirve) Tj
+0 -13 Td /F1 10 Tf (Maestros ? Materiales ? Códigos...  Asociar EAN-13, DUN-14, GTIN-8/12 u otros al artículo.) Tj
+0 -13 Td /F1 10 Tf (Cada código es único en el sistema.) Tj
+0 -13 Td /F1 10 Tf (Unidades del código  Factor pack: EAN suelto = 1; DUN de caja de 12 = 12. Al escanear, puede) Tj
+0 -13 Td /F1 10 Tf (proyectar a unidades base.) Tj
+0 -13 Td /F1 10 Tf (Almacén RF ? Escanear  Acepta EAN, DUN, GS1-128 \(lote/caducidad/cantidad\), QR Digital Link /) Tj
+0 -13 Td /F1 10 Tf (DataMatrix con el mismo texto, y SSCC.) Tj
+0 -13 Td /F1 10 Tf (SSCC  Identifica el bulto; no se usa como código de material en «Códigos...».) Tj
+0 -13 Td /F1 10 Tf (Tipo almacén Almacen  Para productos EAN/DUN. La app GestionAlmacenProductos solo lista) Tj
+0 -13 Td /F1 10 Tf (estos sitios \(no Campas\).) Tj
+0 -13 Td /F1 10 Tf (Partida arancelaria / país origen  Datos de aduanas en el material; no sustituyen al código) Tj
+0 -13 Td /F1 10 Tf (de barras.) Tj
+0 -13 Td /F1 10 Tf (GET /labels.png  PNG de simbología \(ean13, itf14, code128, qr...\). Opcional: width, height,) Tj
+0 -13 Td /F1 10 Tf (dpi para adaptar a pegatina/A4. La app Productos compone e imprime.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Pulse \(i\) junto a Códigos..., al campo de código/unidades, al tipo de almacén y al escaneo RF.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (App de mapa/plaza/etiquetas: GestionAlmacenProductos \(ubicar/sacar/imprimir contra este) Tj
+0 -13 Td /F1 10 Tf (servidor\). Vehículos ? otro programa \(Campa\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C0. Barra superior) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Actualizar refresca el módulo. Salir cierra sesión. La ayuda \(i\) está en cada menú, no en la) Tj
+0 -13 Td /F1 10 Tf (barra.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C. Menús uno a uno) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (STUDIO) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Menú  Para qué \(1 línea\)  Cómo empezar) Tj
+0 -13 Td /F1 10 Tf (Precios / IVA / RMA  IVA, condiciones, crédito, devoluciones  Listar/Nuevo; RMA elige) Tj
+0 -13 Td /F1 10 Tf (cliente+material) Tj
+0 -13 Td /F1 10 Tf (Compras MM  Contratos, RFQ, 3-way, valoración  Desplegables de proveedor/material/PO) Tj
+ET
+
+endstream
+endobj
+8 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+9 0 obj<< /Length 3202 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (4 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (Finanzas  CoA ES, centros, asientos  Sembrar CoA ES ? Contabilizar \(debe=haber\). La factura) Tj
+0 -13 Td /F1 10 Tf (de proveedor genera un solo asiento. El contraste pedido-recepción-factura no cuadra si la) Tj
+0 -13 Td /F1 10 Tf (factura no tiene líneas.) Tj
+0 -13 Td /F1 10 Tf (Producción  BOM, rutas, OF, MRP  Nuevo BOM \(padre ? componente\)) Tj
+0 -13 Td /F1 10 Tf (Calidad  Planes, hold informativo, certificados  Hold no bloquea venta; use estado stock) Tj
+0 -13 Td /F1 10 Tf (Sociedad / planta  Multi-empresa y filtro  Vincular almacén ? planta; fijar contexto) Tj
+0 -13 Td /F1 10 Tf (Aprobaciones  Reglas + cola 4 ojos  Aprobar/rechazar ? mismo usuario) Tj
+0 -13 Td /F1 10 Tf (Intercambio  Conectores/bandejas/mapeos  No sustituye Integraciones SAP) Tj
+0 -13 Td /F1 10 Tf (BI  Stock valorado, aging, OTIF  Solo lectura) Tj
+0 -13 Td /F1 10 Tf (RRHH lite  Empleado ? UserId  Sin nómina) Tj
+0 -13 Td /F1 10 Tf (Extensibilidad  Eventos, plugins, transportes  Probar plugin con JSON) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Sin permiso, el ítem no aparece. STUDIO vacío ? no hay módulos habilitados para su rango.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.1 Inicio) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Bandeja del día: Preparación \(almacén\), cierre oficina/bajas, stock bajo mínimo, registro,) Tj
+0 -13 Td /F1 10 Tf (ventas recientes.) Tj
+0 -13 Td /F1 10 Tf (Accesos rápidos: Ventas/Facturas \(comercial\) e Inventario / Preparación \(almacén\).) Tj
+0 -13 Td /F1 10 Tf (\(i\) explica menús ocultos por rango.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.2 Maestros) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Orden: Unidades ? Materiales ? Proveedores/Clientes ? Almacenes.) Tj
+0 -13 Td /F1 10 Tf (Seed UN/KG/L/PCS si parte de cero. Material: Código + Nombre + Unidad.) Tj
+0 -13 Td /F1 10 Tf (Seleccione un material ? Códigos... para EAN/DUN/GTIN \(véase) Tj
+0 -13 Td /F1 10 Tf (B3\(#b3-códigos-gs1-ean-dun-sscc\)\).) Tj
+0 -13 Td /F1 10 Tf (Al crear almacén, tipo Almacen = productos; Campa = vehículos/exterior.) Tj
+0 -13 Td /F1 10 Tf (Quien no es administrador necesita una planta asignada en Sociedad / planta. El almacén) Tj
+0 -13 Td /F1 10 Tf (nuevo queda ligado a esa planta. Sin planta, el alta se rechaza.) Tj
+0 -13 Td /F1 10 Tf (Eliminar / Dar de baja puede pedir 4 ojos en Oficina. IVA/stock no se configuran aquí.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.3 Ubicaciones) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Jerarquía zona ? ... ? hueco. Colocar en hueco mueve stock de la raíz al nodo. Necesita) Tj
+0 -13 Td /F1 10 Tf (almacén maestro.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.4 Pedidos de compra \(COMPRAS\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Crear PO ? cuando llegue la mercancía Contabilizar recepción \(sube stock\). Opcional: colocar) Tj
+ET
+
+endstream
+endobj
+10 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+11 0 obj<< /Length 3075 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (5 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (en hueco. Anular abierto no borra recepciones hechas.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.5 Pedidos de venta \(VENTAS\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Flujo: Crear ? Confirmar ? picking en ALMACÉN ? Preparación ? volver ? Contabilizar entrega) Tj
+0 -13 Td /F1 10 Tf (\(DN/PGI, baja stock\) ? elija la entrega por número en el desplegable ? PDF / Imprimir) Tj
+0 -13 Td /F1 10 Tf (albarán, lista empaque o SSCC.) Tj
+0 -13 Td /F1 10 Tf (Incoterms y aduanas opcionales. Aquí no se recoge mercancía.) Tj
+0 -13 Td /F1 10 Tf (Las listas de entregas y de recepciones muestran solo los almacenes de su planta. El) Tj
+0 -13 Td /F1 10 Tf (administrador ve todas.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.5b Presupuestos \(VENTAS\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Oferta al cliente \(no es factura\). Crear ? Marcar enviado ? Aceptar ? pedido \(crea SO con) Tj
+0 -13 Td /F1 10 Tf (los precios del presupuesto\). PDF e Imprimir usan la plantilla comercial. Caduca al pasar la) Tj
+0 -13 Td /F1 10 Tf (validez.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.6 Preparación \(ALMACÉN\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Qué es. Picking de oficina: cola de pedidos Confirmado / En preparación.) Tj
+0 -13 Td /F1 10 Tf (No está bajo VENTAS.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. ALMACÉN ? Preparación ? Actualizar.) Tj
+0 -13 Td /F1 10 Tf (2. Modo Compartida o Exclusiva.) Tj
+0 -13 Td /F1 10 Tf (3. Pedido ? Entrar ? Confirmar recogida \(FEFO si aplica\) ? Marcar preparado.) Tj
+0 -13 Td /F1 10 Tf (4. Entrega fiscal después en Ventas ? Contabilizar entrega.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Escaneo en planta: Almacén RF \(abra antes la sesión aquí si confirma picking\).) Tj
+0 -13 Td /F1 10 Tf (Permiso: SalesOrder.Prepare \(rangos Ventas y Almacén lo tienen; menú bajo ALMACÉN\).) Tj
+0 -13 Td /F1 10 Tf (Un usuario de planta solo entra en pedidos de sus almacenes. Un pedido de otra planta no) Tj
+0 -13 Td /F1 10 Tf (aparece y no se puede preparar.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.7 Inventario \(ALMACÉN\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Stock, apertura, traspasos, ajustes \(+/?\), conteos, mínimo, estados.) Tj
+0 -13 Td /F1 10 Tf (No es la cola de picking \(eso es Preparación\).) Tj
+0 -13 Td /F1 10 Tf (La apertura \(primera entrada de un artículo en un almacén\) pide el permiso de apertura,) Tj
+0 -13 Td /F1 10 Tf (además del ajuste. Un ajuste posterior no abre existencias. En un conteo no repita el mismo) Tj
+0 -13 Td /F1 10 Tf (material. Al terminar una orden de fabricación, el consumo de componentes y el alta del) Tj
+0 -13 Td /F1 10 Tf (terminado se contabilizan una sola vez.) Tj
+ET
+
+endstream
+endobj
+12 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+13 0 obj<< /Length 2548 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (6 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.7b Almacén RF \(ALMACÉN\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Puesto compacto: escaneo GS1 \(EAN/DUN/GS1-128/QR\), SSCC, putaway, confirmar pick, conteo.) Tj
+0 -13 Td /F1 10 Tf (Misma sesión oficina, rango Almacén.) Tj
+0 -13 Td /F1 10 Tf (El \(i\) del campo de escaneo resume qué acepta el lector.) Tj
+0 -13 Td /F1 10 Tf (No sustituye Preparación. Lab queda como apéndice experimental.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.8 Facturas \(VENTAS\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Configure emisor ? Emitir / rectificativa / PDF. No sustituye el albarán de entrega.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.9 Oficina / CMR \(ALMACÉN\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Cierre oficina, transportistas, Emitir CMR, PDF albarán \(elegir entrega por número\), bajas 4) Tj
+0 -13 Td /F1 10 Tf (ojos.) Tj
+0 -13 Td /F1 10 Tf (CMR ? Contabilizar entrega.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.10-C.15 Sistema y Lab) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Menú  Notas) Tj
+0 -13 Td /F1 10 Tf (Registro  Aprobar/rechazar altas; luego rangos en Cuentas) Tj
+0 -13 Td /F1 10 Tf (Informes  Pedidos por estado, OTIF, Excel stock) Tj
+0 -13 Td /F1 10 Tf (Auditoría  Pestañas: Accesos, Maestros, Compras, Ventas, Preparación, Inventario, Facturas,) Tj
+0 -13 Td /F1 10 Tf (Cuentas, Studio. Solo lectura; verificar cadena = Admin) Tj
+0 -13 Td /F1 10 Tf (Cuentas  Usuarios, rangos, permisos excepcionales) Tj
+0 -13 Td /F1 10 Tf (Integraciones SAP  Outbox / push DN \(config servidor\)) Tj
+0 -13 Td /F1 10 Tf (Lab  Experimental \(olas...\). RF diario ? Almacén RF) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D. Flujos de punta a punta) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Flujo 1 - Arranque en seco) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Cuentas ? Seed unidades ? 1 material, proveedor, cliente, almacén ? hueco ? apertura stock.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Flujo 2 - Compra) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (PO ? Contabilizar recepción ? \(opcional\) colocar en hueco. Stock sube.) Tj
+ET
+
+endstream
+endobj
+14 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+15 0 obj<< /Length 2518 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (7 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Flujo 3 - Venta \(SAP-lógico\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Ventas ? Crear ? Confirmar.) Tj
+0 -13 Td /F1 10 Tf (2. ALMACÉN ? Preparación ? Entrar ? Confirmar recogida ? Marcar preparado.) Tj
+0 -13 Td /F1 10 Tf (3. \(Opcional\) Almacén RF si confirma en planta.) Tj
+0 -13 Td /F1 10 Tf (4. Ventas ? Contabilizar entrega ? PDF.) Tj
+0 -13 Td /F1 10 Tf (5. Factura / CMR si aplica.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Flujo 4 - Corregir stock) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Inventario ? ajuste o crear/contabilizar conteo.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Flujo 5 - Baja de material) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Maestros ? Eliminar/Dar de baja ? segunda persona en Oficina aprueba.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Flujo 6 - Hueco y putaway) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Ubicaciones ? crear hueco ? Colocar en hueco \(o RF putaway\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Flujo 7 - Alta GS1 y plaza de productos) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Maestros ? Material \(o déjelo crear desde la app de productos\).) Tj
+0 -13 Td /F1 10 Tf (2. Códigos... ? EAN-13 \(=1\) y/o DUN-14 \(=unidades de caja\).) Tj
+0 -13 Td /F1 10 Tf (3. Almacén tipo Almacen + ubicaciones \(o crear rejilla desde GestionAlmacenProductos\).) Tj
+0 -13 Td /F1 10 Tf (4. Almacén RF o app Productos ? escanear ? ubicar en plaza.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E. Anexo) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.1 Checklist) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (- Servidor + Cliente) Tj
+0 -13 Td /F1 10 Tf (- Unidades y ?1 material) Tj
+0 -13 Td /F1 10 Tf (- Proveedor/cliente/almacén si compra/vende) Tj
+0 -13 Td /F1 10 Tf (- Stock \(apertura o recepción\)) Tj
+0 -13 Td /F1 10 Tf (- Emisor fiscal antes de facturar) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.2 Menú ? datos previos) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Menú  Necesita) Tj
+0 -13 Td /F1 10 Tf (Maestros / Unidades  Nada) Tj
+0 -13 Td /F1 10 Tf (Materiales  Unidades) Tj
+0 -13 Td /F1 10 Tf (Compras  Proveedor + material + almacén) Tj
+0 -13 Td /F1 10 Tf (Ventas  Cliente + material + stock) Tj
+0 -13 Td /F1 10 Tf (Preparación \(ALMACÉN\)  Pedido confirmado) Tj
+ET
+
+endstream
+endobj
+16 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+17 0 obj<< /Length 1270 >>stream
+BT /F2 11 Tf 40 770 Td (Logi Compass) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (8 / 8) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (Almacén RF  Sesión Prep si picking; hueco si putaway) Tj
+0 -13 Td /F1 10 Tf (Inventario apertura  Material + almacén) Tj
+0 -13 Td /F1 10 Tf (Facturas  Cliente + emisor) Tj
+0 -13 Td /F1 10 Tf (Oficina CMR  Entrega / transportista) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.3 Fuera de alcance de esta guía) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Configurar PostgreSQL HA, certificados HTTPS de producción, ABAP/customizing SAP remoto,) Tj
+0 -13 Td /F1 10 Tf (nómina.) Tj
+0 -13 Td /F1 10 Tf (Mapa día a día de plazas EAN/DUN ? guía de GestionAlmacenProductos.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.4 Ayuda \(i\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Textos en OfficeHelpTexts. Cada menú de oficina y Studio tiene \(i\); también Códigos..., pack) Tj
+0 -13 Td /F1 10 Tf (quantity, RF scan, tipo Almacen, partida/origen.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (*Fin de la guía v1.12 - alcance por planta; apertura distinta del ajuste; orden de) Tj
+0 -13 Td /F1 10 Tf (fabricación en un solo apunte.*) Tj
+0 -13 Td /F1 10 Tf () Tj
+ET
+
+endstream
+endobj
+18 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 19 0 R /F2 20 0 R >> >> >>endobj
+19 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>endobj
+20 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000158 00000 n 
+0000002991 00000 n 
+0000003127 00000 n 
+0000006314 00000 n 
+0000006450 00000 n 
+0000009557 00000 n 
+0000009693 00000 n 
+0000012945 00000 n 
+0000013082 00000 n 
+0000016208 00000 n 
+0000016346 00000 n 
+0000018945 00000 n 
+0000019083 00000 n 
+0000021652 00000 n 
+0000021790 00000 n 
+0000023111 00000 n 
+0000023249 00000 n 
+0000023345 00000 n 
+trailer<< /Size 21 /Root 1 0 R >>
+startxref
+23446
+%%EOF
