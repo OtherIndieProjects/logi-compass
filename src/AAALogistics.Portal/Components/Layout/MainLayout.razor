@@ -1,0 +1,64 @@
+﻿@inherits LayoutComponentBase
+@using AAALogistics.Portal.Services
+@using Microsoft.AspNetCore.Http
+@inject PortalSession Session
+@inject PortalHostingMode Hosting
+@inject IHttpContextAccessor HttpContextAccessor
+
+<div class="shell">
+    <header class="topbar">
+        <a class="brand" href="/">AAA Logistics · Portal</a>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/catalogo">Catálogo</a>
+            <a href="/pedidos">Pedidos</a>
+            <a href="/facturas">Facturas</a>
+            <a href="/registro">Registro</a>
+            <a href="/acceso">Acceso</a>
+        </nav>
+    </header>
+    <main>
+        @Body
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Se produjo un error no controlado.
+    <a href="." class="reload">Recargar</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (Hosting.LocalhostOnly || Session.IsAuthenticated)
+        {
+            return;
+        }
+
+        var http = HttpContext ?? HttpContextAccessor.HttpContext;
+        if (http is null)
+        {
+            return;
+        }
+
+        Apply(PortalAuthCookies.Read(http.Request));
+    }
+
+    private void Apply(PortalCookieSnapshot? snapshot)
+    {
+        if (snapshot is null || string.IsNullOrEmpty(snapshot.AccessToken))
+        {
+            return;
+        }
+
+        Session.Remember(
+            snapshot.UserName ?? string.Empty,
+            snapshot.AccessToken,
+            snapshot.CustomerId,
+            snapshot.RefreshToken);
+    }
+}
