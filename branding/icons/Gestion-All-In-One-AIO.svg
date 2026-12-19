@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AIO">
+  <defs>
+    <linearGradient id="navy" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#163A5C"/>
+      <stop offset="100%" stop-color="#0F2744"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#navy)"/>
+  <g fill="#0F766E">
+    <rect x="86" y="318" width="248" height="118" rx="14"/>
+    <polygon points="334,318 430,278 430,396 334,436"/>
+    <polygon points="86,318 182,278 430,278 334,318"/>
+  </g>
+  <g fill="none" stroke="#134E4A" stroke-width="8" opacity="0.55">
+    <line x1="148" y1="318" x2="148" y2="436"/>
+    <line x1="210" y1="318" x2="210" y2="436"/>
+    <line x1="272" y1="318" x2="272" y2="436"/>
+  </g>
+  <path d="M72 214 C148 118, 250 118, 338 176" fill="none" stroke="#7DD3C7" stroke-width="18" stroke-linecap="round"/>
+  <polygon fill="#7DD3C7" points="338,148 412,198 326,214"/>
+  <text x="256" y="220" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-weight="700" font-size="96" fill="#F4F7FB">AIO</text>
+</svg>

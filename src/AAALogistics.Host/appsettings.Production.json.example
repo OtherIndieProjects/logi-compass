@@ -1,0 +1,28 @@
+{
+  "ConnectionStrings": {
+    "Default": "Host=YOUR_DB_HOST;Port=5432;Database=aaalogistics;Username=aaa_app;Password=CHANGE_ME"
+  },
+  "Listeners": {
+    "InternalUrl": "http://0.0.0.0:5088",
+    "PortalUrl": "http://0.0.0.0:5089"
+  },
+  "FirstBoot": {
+    "AdminUserName": "",
+    "AdminPassword": ""
+  },
+  "Demo": {
+    "AllowSeed": false
+  },
+  "Sap": {
+    "Enabled": false,
+    "BaseUrl": "https://sap.ejemplo.local",
+    "UserName": "",
+    "Password": "",
+    "BearerToken": "",
+    "TimeoutSeconds": 30,
+    "MaterialsPath": "/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product",
+    "DeliveryPushPath": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV/A_OutbDeliveryHeader",
+    "DefaultUnitCode": "UN",
+    "OutboxPollSeconds": 15
+  }
+}
