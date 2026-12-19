@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AAALogistics.Client.Views.ChatView"
+             x:CompileBindings="False">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,8">
+            <TextBlock Classes="page-title" Text="Chat" />
+            <TextBlock Classes="muted" TextWrapping="Wrap"
+                       Text="Canales y los últimos mensajes. Solo lectura desde la oficina." />
+            <Button Classes="primary" Content="Actualizar" Click="OnRefresh" HorizontalAlignment="Left" />
+            <TextBlock x:Name="StatusText" Classes="error" TextWrapping="Wrap" />
+        </StackPanel>
+        <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Canal" Binding="{Binding Channel}" Width="180" />
+                <DataGridTextColumn Header="Autor" Binding="{Binding Author}" Width="140" />
+                <DataGridTextColumn Header="Mensaje" Binding="{Binding Body}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

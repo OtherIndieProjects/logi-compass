@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AAALogistics.Client.LoginWindow"
+        Title="LogiCompass"
+        Width="460"
+        Height="500"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="28" Spacing="12">
+        <TextBlock x:Name="TitleText"
+                   Text="LogiCompass"
+                   FontSize="26"
+                   FontWeight="Bold" />
+        <TextBlock x:Name="SubtitleText"
+                   Classes="muted"
+                   Text="Acceso interno · brújula logística"
+                   FontSize="14" />
+        <TextBlock Text="Servidor (URL o host, puerto 5088 por defecto)"
+                   FontSize="13"
+                   Classes="muted" />
+        <TextBox x:Name="ServerUrlBox"
+                 PlaceholderText="http://127.0.0.1:5088" />
+        <TextBox x:Name="UserNameBox"
+                 PlaceholderText="Usuario" />
+        <TextBox x:Name="PasswordBox"
+                 PasswordChar="•"
+                 PlaceholderText="Contraseña" />
+        <Button x:Name="LoginButton"
+                Classes="primary"
+                Content="Entrar"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Click="OnLoginClick" />
+        <TextBlock x:Name="StatusText"
+                   Classes="error"
+                   TextWrapping="Wrap" />
+    </StackPanel>
+</Window>

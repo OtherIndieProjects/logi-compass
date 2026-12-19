@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AAALogistics.Client.Views.HandlingOfficeView"
+             x:CompileBindings="False">
+    <ScrollViewer>
+        <StackPanel Spacing="10" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Classes="page-title" Text="Manejo" />
+            <TextBlock Classes="muted" TextWrapping="Wrap"
+                       Text="Ficha completa del material, zona del hueco, sondas en silencio y excursiones. La oficina no filtra por el puesto." />
+            <TextBlock FontWeight="SemiBold" Text="Material" />
+            <TextBox x:Name="MaterialBox" PlaceholderText="Identificador del material" />
+            <WrapPanel>
+                <TextBox x:Name="TempBox" Width="120" PlaceholderText="Temperatura" Margin="0,0,8,8" />
+                <TextBox x:Name="AllergenBox" Width="220" PlaceholderText="Alérgenos" Margin="0,0,8,8" />
+                <TextBox x:Name="UnBox" Width="100" PlaceholderText="ONU" Margin="0,0,8,8" />
+                <TextBox x:Name="StorageBox" Width="100" PlaceholderText="LGK" Margin="0,0,8,8" />
+            </WrapPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Cargar ficha" Click="OnLoadMaterial" />
+                <Button Classes="primary" Content="Guardar ficha" Click="OnSaveMaterial" />
+            </StackPanel>
+            <TextBlock FontWeight="SemiBold" Text="Hueco" />
+            <TextBox x:Name="LocationBox" PlaceholderText="Identificador del hueco" />
+            <WrapPanel>
+                <TextBox x:Name="ZoneTempBox" Width="120" PlaceholderText="Zona" Margin="0,0,8,8" />
+                <TextBox x:Name="ZoneStorageBox" Width="100" PlaceholderText="LGK" Margin="0,0,8,8" />
+                <TextBox x:Name="ZoneMaxBox" Width="100" PlaceholderText="Máximo" Margin="0,0,8,8" />
+                <CheckBox x:Name="AllergenFreeBox" Content="Sin alérgeno" VerticalAlignment="Center" />
+            </WrapPanel>
+            <Button Classes="primary" Content="Guardar zona" Click="OnSaveLocation" HorizontalAlignment="Left" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Sondas en silencio" Click="OnSilent" />
+                <Button Content="Excursiones abiertas" Click="OnExcursions" />
+            </StackPanel>
+            <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" Height="220">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Qué" Binding="{Binding What}" Width="160" />
+                    <DataGridTextColumn Header="Detalle" Binding="{Binding Detail}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock x:Name="StatusText" Classes="error" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
