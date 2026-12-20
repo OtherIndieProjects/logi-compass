@@ -1,0 +1,4928 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "LogiCompass · API interna",
+    "version": "v1",
+    "description": "API Minimal del Servidor LogiCompass. JWT Bearer. Prefijo /api/v1/internal en puerto 5088. Guías: docs/es/api-guia.md y docs/es/crear-app-logi-compass.md."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5088",
+      "description": "Servidor interno (This PC)"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "accessToken de POST /api/v1/internal/auth/login"
+      }
+    },
+    "schemas": {
+      "LoginRequest": {
+        "type": "object",
+        "required": [
+          "userName",
+          "password"
+        ],
+        "properties": {
+          "userName": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Maestros"
+    },
+    {
+      "name": "GS1"
+    },
+    {
+      "name": "Chat"
+    },
+    {
+      "name": "Compras"
+    },
+    {
+      "name": "Ventas"
+    },
+    {
+      "name": "Inventario"
+    },
+    {
+      "name": "Facturas"
+    },
+    {
+      "name": "Informes"
+    },
+    {
+      "name": "Auditoria"
+    },
+    {
+      "name": "Oficina"
+    }
+  ],
+  "paths": {
+    "/api/v1/internal/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Login JWT",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tokens + permisos"
+          },
+          "401": {
+            "description": "Credenciales inválidas"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Renovar access token",
+        "responses": {
+          "200": {
+            "description": "Nuevo access token"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Cerrar sesión / invalidar refresh",
+        "responses": {
+          "204": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Usuario actual y permisos",
+        "responses": {
+          "200": {
+            "description": "Perfil"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/materials": {
+      "get": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Listar materiales",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Crear material",
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/warehouses": {
+      "get": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Listar almacenes",
+        "parameters": [
+          {
+            "name": "siteKind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Generic",
+                "Campa",
+                "Nave",
+                "Almacen"
+              ]
+            },
+            "description": "Filtro opcional para apps GestionAlmacen* (Almacen=productos, Campa=vehículos)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Crear almacén (incluye siteKind)",
+        "responses": {
+          "201": {
+            "description": "Creado"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/warehouses/{warehouseId}/locations": {
+      "get": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Árbol de ubicaciones del almacén",
+        "parameters": [
+          {
+            "name": "warehouseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Crear ubicación",
+        "parameters": [
+          {
+            "name": "warehouseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Creada"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/materials/{materialId}/barcodes": {
+      "get": {
+        "tags": [
+          "GS1"
+        ],
+        "summary": "Listar códigos de barras del material",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "MaterialBarcodeResponse[]"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "GS1"
+        ],
+        "summary": "Registrar código (EAN/DUN/GS1)",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "packQuantity"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "packQuantity": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "MaterialBarcodeResponse"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/materials/{materialId}/barcodes/{barcodeId}": {
+      "delete": {
+        "tags": [
+          "GS1"
+        ],
+        "summary": "Eliminar código de barras",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "barcodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "deleted"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/labels.png": {
+      "get": {
+        "tags": [
+          "GS1"
+        ],
+        "summary": "Renderizar etiqueta PNG",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ean13",
+                "itf14",
+                "code128",
+                "qr",
+                "datamatrix"
+              ]
+            }
+          },
+          {
+            "name": "value",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "image/png"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/chat/channels": {
+      "get": {
+        "tags": [
+          "Chat"
+        ],
+        "summary": "Listar canales (global, dept, DM)",
+        "responses": {
+          "200": {
+            "description": "ChatChannelResponse[]"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/chat/direct": {
+      "post": {
+        "tags": [
+          "Chat"
+        ],
+        "summary": "Abrir o crear DM 1:1",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "otherUserId"
+                ],
+                "properties": {
+                  "otherUserId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "ChatChannelResponse"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/chat/channels/{channelId}/messages": {
+      "get": {
+        "tags": [
+          "Chat"
+        ],
+        "summary": "Historial de mensajes",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "beforeUtc",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ChatMessageResponse[]"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Chat"
+        ],
+        "summary": "Publicar mensaje",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "body"
+                ],
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "clientApp": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "ChatMessageResponse"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/chat/channels/{channelId}/read": {
+      "post": {
+        "tags": [
+          "Chat"
+        ],
+        "summary": "Marcar canal como leído",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/hubs/chat": {
+      "get": {
+        "tags": [
+          "Chat"
+        ],
+        "summary": "SignalR ChatHub (SubscribeChannel / chatMessage)",
+        "description": "WebSocket/SSE. JWT Bearer o query access_token.",
+        "responses": {
+          "101": {
+            "description": "Upgrade"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/materials/{materialId}/label.png": {
+      "get": {
+        "tags": [
+          "GS1"
+        ],
+        "summary": "Etiqueta global de material (PNG compuesto GS1)",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "style",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "passport",
+                "tradeItem",
+                "casePack",
+                "logisticsUnit"
+              ]
+            }
+          },
+          {
+            "name": "orientation",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "portrait",
+                "landscape"
+              ]
+            }
+          },
+          {
+            "name": "widthMm",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "heightMm",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "dpi",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "lotId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sscc",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "image/png + cabeceras X-Label-*"
+          },
+          "422": {
+            "description": "No cabe; recommendedWidthMm/HeightMm"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/materials/{materialId}/label.json": {
+      "get": {
+        "tags": [
+          "GS1"
+        ],
+        "summary": "Payload textual de etiqueta global de material",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "style",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "passport",
+                "tradeItem",
+                "casePack",
+                "logisticsUnit"
+              ]
+            }
+          },
+          {
+            "name": "orientation",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "portrait",
+                "landscape"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "GlobalLabelPayload"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/customers": {
+      "get": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Listar clientes",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "summary": "/api/v1/internal/customers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/suppliers": {
+      "get": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Listar proveedores",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "summary": "/api/v1/internal/suppliers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/document-number-ranges": {
+      "get": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Rangos de numeración documental",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Maestros"
+        ],
+        "summary": "Crear/actualizar rango (prefijo + próximo)",
+        "responses": {
+          "200": {
+            "description": "Rango"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/purchase-orders": {
+      "get": {
+        "tags": [
+          "Compras"
+        ],
+        "summary": "Listar pedidos de compra",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Compras"
+        ],
+        "summary": "Crear pedido de compra (multi-línea)",
+        "responses": {
+          "201": {
+            "description": "Pedido"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/goods-receipts/post": {
+      "post": {
+        "tags": [
+          "Compras"
+        ],
+        "summary": "Contabilizar recepción (GR)",
+        "responses": {
+          "200": {
+            "description": "Posting"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/goods-receipts": {
+      "get": {
+        "tags": [
+          "Compras"
+        ],
+        "summary": "Listar recepciones",
+        "parameters": [
+          {
+            "name": "purchaseOrderId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/goods-receipts/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Compras"
+        ],
+        "summary": "PDF recepción",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "application/pdf"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/quotes": {
+      "get": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Listar presupuestos",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Crear presupuesto (multi-línea)",
+        "responses": {
+          "201": {
+            "description": "Presupuesto"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/sales-orders": {
+      "get": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Listar pedidos de venta",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Crear pedido de venta (multi-línea)",
+        "responses": {
+          "201": {
+            "description": "Pedido"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/deliveries": {
+      "get": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Listar entregas / albaranes",
+        "parameters": [
+          {
+            "name": "salesOrderId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/deliveries/post": {
+      "post": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Contabilizar entrega (PGI)",
+        "responses": {
+          "200": {
+            "description": "Posting"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock": {
+      "get": {
+        "tags": [
+          "Inventario"
+        ],
+        "summary": "Stock actual",
+        "responses": {
+          "200": {
+            "description": "Saldos"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/rf/scan": {
+      "post": {
+        "tags": [
+          "Inventario"
+        ],
+        "summary": "Escaneo RF",
+        "responses": {
+          "200": {
+            "description": "Resultado"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/issuer-fiscal": {
+      "get": {
+        "tags": [
+          "Facturas"
+        ],
+        "summary": "Datos de mi empresa",
+        "responses": {
+          "200": {
+            "description": "Perfil emisor"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Facturas"
+        ],
+        "summary": "Guardar perfil emisor (CIF + razón)",
+        "responses": {
+          "200": {
+            "description": "Perfil"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/branding": {
+      "get": {
+        "tags": [
+          "Oficina"
+        ],
+        "summary": "Marca del producto (nombre/logo/acento)",
+        "responses": {
+          "200": {
+            "description": "AppBranding"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Oficina"
+        ],
+        "summary": "Guardar marca (Invoice.Config)",
+        "responses": {
+          "200": {
+            "description": "AppBranding"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/branding/logo": {
+      "get": {
+        "tags": [
+          "Oficina"
+        ],
+        "summary": "Descargar logo de marca",
+        "responses": {
+          "200": {
+            "description": "image/png|jpeg"
+          },
+          "404": {
+            "description": "Sin logo"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/invoices": {
+      "get": {
+        "tags": [
+          "Facturas"
+        ],
+        "summary": "Listar facturas",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Facturas"
+        ],
+        "summary": "Emitir factura (multi-línea)",
+        "responses": {
+          "201": {
+            "description": "Factura"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/reports/stock/pdf": {
+      "get": {
+        "tags": [
+          "Informes"
+        ],
+        "summary": "PDF stock",
+        "responses": {
+          "200": {
+            "description": "application/pdf"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/reports/otif": {
+      "get": {
+        "tags": [
+          "Informes"
+        ],
+        "summary": "OTIF",
+        "responses": {
+          "200": {
+            "description": "Métrica"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/studio/reports/aging": {
+      "get": {
+        "tags": [
+          "Informes"
+        ],
+        "summary": "Antigüedad cobros",
+        "responses": {
+          "200": {
+            "description": "Aging"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/studio/reports/valued-stock": {
+      "get": {
+        "tags": [
+          "Informes"
+        ],
+        "summary": "Stock valorado",
+        "responses": {
+          "200": {
+            "description": "Valorado"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/audit/entries": {
+      "get": {
+        "tags": [
+          "Auditoria"
+        ],
+        "summary": "Entradas de auditoría",
+        "responses": {
+          "200": {
+            "description": "Trail"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/cmr": {
+      "get": {
+        "tags": [
+          "Oficina"
+        ],
+        "summary": "Listar CMR",
+        "responses": {
+          "200": {
+            "description": "Lista"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Oficina"
+        ],
+        "summary": "Crear CMR",
+        "responses": {
+          "201": {
+            "description": "CMR"
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Liveness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Alive"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/auth/2fa/setup": {
+      "post": {
+        "summary": "/api/v1/internal/auth/2fa/setup",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/auth/step-up": {
+      "post": {
+        "summary": "/api/v1/internal/auth/step-up",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/auth/change-password": {
+      "post": {
+        "summary": "/api/v1/internal/auth/change-password",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/users": {
+      "get": {
+        "summary": "/api/v1/internal/users",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/users",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/users/{userId:guid}/permissions": {
+      "get": {
+        "summary": "/api/v1/internal/users/{userId:guid}/permissions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "/api/v1/internal/users/{userId:guid}/permissions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/users/{userId:guid}/ranges": {
+      "put": {
+        "summary": "/api/v1/internal/users/{userId:guid}/ranges",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/users/{userId:guid}/company": {
+      "put": {
+        "summary": "/api/v1/internal/users/{userId:guid}/company",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/users/{userId:guid}/suspend": {
+      "post": {
+        "summary": "/api/v1/internal/users/{userId:guid}/suspend",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/users/{userId:guid}/reactivate": {
+      "post": {
+        "summary": "/api/v1/internal/users/{userId:guid}/reactivate",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/users/{userId:guid}/terminate": {
+      "post": {
+        "summary": "/api/v1/internal/users/{userId:guid}/terminate",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/users/{userId:guid}/reset-password": {
+      "post": {
+        "summary": "/api/v1/internal/users/{userId:guid}/reset-password",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/auth/login": {
+      "post": {
+        "summary": "/api/v1/portal/auth/login",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/auth/refresh": {
+      "post": {
+        "summary": "/api/v1/portal/auth/refresh",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/auth/logout": {
+      "post": {
+        "summary": "/api/v1/portal/auth/logout",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/ping": {
+      "get": {
+        "summary": "/api/v1/internal/ping",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/ping": {
+      "get": {
+        "summary": "/api/v1/portal/ping",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/waves": {
+      "get": {
+        "summary": "/api/v1/internal/waves",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/waves",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/waves/{waveId:guid}/release": {
+      "post": {
+        "summary": "/api/v1/internal/waves/{waveId:guid}/release",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/unit-conversions": {
+      "get": {
+        "summary": "/api/v1/internal/unit-conversions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/unit-conversions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/unit-conversions/convert": {
+      "post": {
+        "summary": "/api/v1/internal/unit-conversions/convert",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/purchase-requisitions": {
+      "get": {
+        "summary": "/api/v1/internal/purchase-requisitions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/purchase-requisitions/generate": {
+      "post": {
+        "summary": "/api/v1/internal/purchase-requisitions/generate",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/purchase-requisitions/{id:guid}/cancel": {
+      "post": {
+        "summary": "/api/v1/internal/purchase-requisitions/{id:guid}/cancel",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/rate-cards": {
+      "get": {
+        "summary": "/api/v1/internal/rate-cards",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/rate-cards",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/rate-cards/{id:guid}/compute": {
+      "post": {
+        "summary": "/api/v1/internal/rate-cards/{id:guid}/compute",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/transport-routes": {
+      "get": {
+        "summary": "/api/v1/internal/transport-routes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/transport-routes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/transport-routes/{routeId:guid}/stops": {
+      "post": {
+        "summary": "/api/v1/internal/transport-routes/{routeId:guid}/stops",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/devices": {
+      "get": {
+        "summary": "/api/v1/internal/devices",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/devices",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/devices/{deviceId:guid}/seen": {
+      "post": {
+        "summary": "/api/v1/internal/devices/{deviceId:guid}/seen",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/devices/{deviceId:guid}/work": {
+      "get": {
+        "summary": "/api/v1/internal/devices/{deviceId:guid}/work",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/devices/{deviceId:guid}/work",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/devices/{deviceId:guid}/work/{itemId:guid}/advance": {
+      "post": {
+        "summary": "/api/v1/internal/devices/{deviceId:guid}/work/{itemId:guid}/advance",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/devices/{deviceId:guid}/print-jobs": {
+      "post": {
+        "summary": "/api/v1/internal/devices/{deviceId:guid}/print-jobs",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/devices/print-jobs": {
+      "get": {
+        "summary": "/api/v1/internal/devices/print-jobs",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/devices/print-jobs/{jobId:guid}/done": {
+      "post": {
+        "summary": "/api/v1/internal/devices/print-jobs/{jobId:guid}/done",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/board/records": {
+      "get": {
+        "summary": "/api/v1/internal/board/records",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/board/records",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/board/records/{recordId:guid}/status": {
+      "post": {
+        "summary": "/api/v1/internal/board/records/{recordId:guid}/status",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/backups": {
+      "get": {
+        "summary": "/api/v1/internal/backups",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/backups",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/chat/channels/{channelId:guid}/messages": {
+      "get": {
+        "summary": "/api/v1/internal/chat/channels/{channelId:guid}/messages",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/chat/channels/{channelId:guid}/messages",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/chat/channels/{channelId:guid}/read": {
+      "post": {
+        "summary": "/api/v1/internal/chat/channels/{channelId:guid}/read",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/exports/materials.xlsx": {
+      "get": {
+        "summary": "/api/v1/internal/exports/materials.xlsx",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/exports/stock.xlsx": {
+      "get": {
+        "summary": "/api/v1/internal/exports/stock.xlsx",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/imports/materials/preview": {
+      "post": {
+        "summary": "/api/v1/internal/imports/materials/preview",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/imports/materials/commit": {
+      "post": {
+        "summary": "/api/v1/internal/imports/materials/commit",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/imports/opening/preview": {
+      "post": {
+        "summary": "/api/v1/internal/imports/opening/preview",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/imports/opening/commit": {
+      "post": {
+        "summary": "/api/v1/internal/imports/opening/commit",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/admin/table-edit/evaluate": {
+      "post": {
+        "summary": "/api/v1/internal/admin/table-edit/evaluate",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/warehouses/{warehouseId:guid}/locations": {
+      "get": {
+        "summary": "/api/v1/internal/warehouses/{warehouseId:guid}/locations",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/warehouses/{warehouseId:guid}/locations",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/warehouses/{warehouseId:guid}/locations/{locationId:guid}": {
+      "put": {
+        "summary": "/api/v1/internal/warehouses/{warehouseId:guid}/locations/{locationId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "/api/v1/internal/warehouses/{warehouseId:guid}/locations/{locationId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep": {
+      "get": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/join": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/join",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/leave": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/leave",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/mark-prepared": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/mark-prepared",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/force-leave": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/force-leave",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/picks": {
+      "get": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/picks",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/picks/{pickId:guid}/confirm": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/prep/picks/{pickId:guid}/confirm",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/carriers": {
+      "get": {
+        "summary": "/api/v1/internal/carriers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/carriers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/cmr/{cmrId:guid}/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/cmr/{cmrId:guid}/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/handling-units": {
+      "post": {
+        "summary": "/api/v1/internal/handling-units",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "get": {
+        "summary": "/api/v1/internal/handling-units",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/deliveries/{deliveryId:guid}/packing-list.pdf": {
+      "get": {
+        "summary": "/api/v1/internal/deliveries/{deliveryId:guid}/packing-list.pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/invoices/{invoiceId:guid}/rectify": {
+      "post": {
+        "summary": "/api/v1/internal/invoices/{invoiceId:guid}/rectify",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/invoices/{invoiceId:guid}/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/invoices/{invoiceId:guid}/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/quotes/{quoteId:guid}/send": {
+      "post": {
+        "summary": "/api/v1/internal/quotes/{quoteId:guid}/send",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/quotes/{quoteId:guid}/accept": {
+      "post": {
+        "summary": "/api/v1/internal/quotes/{quoteId:guid}/accept",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/quotes/{quoteId:guid}/reject": {
+      "post": {
+        "summary": "/api/v1/internal/quotes/{quoteId:guid}/reject",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/quotes/{quoteId:guid}/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/quotes/{quoteId:guid}/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/material-deletion-requests": {
+      "get": {
+        "summary": "/api/v1/internal/material-deletion-requests",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/materials/{materialId:guid}/deletion-requests": {
+      "post": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/deletion-requests",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/material-deletion-requests/{requestId:guid}/approve": {
+      "post": {
+        "summary": "/api/v1/internal/material-deletion-requests/{requestId:guid}/approve",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/material-deletion-requests/{requestId:guid}/reject": {
+      "post": {
+        "summary": "/api/v1/internal/material-deletion-requests/{requestId:guid}/reject",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/floor/presence": {
+      "post": {
+        "summary": "/api/v1/internal/floor/presence",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "get": {
+        "summary": "/api/v1/internal/floor/presence",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/floor/production-confirmations": {
+      "post": {
+        "summary": "/api/v1/internal/floor/production-confirmations",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/floor/inspection-results": {
+      "post": {
+        "summary": "/api/v1/internal/floor/inspection-results",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/floor/arrivals": {
+      "post": {
+        "summary": "/api/v1/internal/floor/arrivals",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/floor/arrivals/{arrivalId:guid}/arrive": {
+      "post": {
+        "summary": "/api/v1/internal/floor/arrivals/{arrivalId:guid}/arrive",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/floor/attributes": {
+      "post": {
+        "summary": "/api/v1/internal/floor/attributes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/warehouses/{warehouseId:guid}/department": {
+      "put": {
+        "summary": "/api/v1/internal/warehouses/{warehouseId:guid}/department",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/companies": {
+      "get": {
+        "summary": "/api/v1/internal/companies",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/companies",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/exchange-rates": {
+      "get": {
+        "summary": "/api/v1/internal/exchange-rates",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/exchange-rates",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/exchange-rates/convert": {
+      "post": {
+        "summary": "/api/v1/internal/exchange-rates/convert",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/commercial-terms": {
+      "post": {
+        "summary": "/api/v1/internal/commercial-terms",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "get": {
+        "summary": "/api/v1/internal/commercial-terms",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/integrations/sap/status": {
+      "get": {
+        "summary": "/api/v1/internal/integrations/sap/status",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/integrations/sap/materials": {
+      "get": {
+        "summary": "/api/v1/internal/integrations/sap/materials",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/integrations/sap/materials/sync": {
+      "post": {
+        "summary": "/api/v1/internal/integrations/sap/materials/sync",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/integrations/sap/outbox": {
+      "get": {
+        "summary": "/api/v1/internal/integrations/sap/outbox",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/integrations/sap/deliveries/{deliveryId:guid}/push": {
+      "post": {
+        "summary": "/api/v1/internal/integrations/sap/deliveries/{deliveryId:guid}/push",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/integrations/sap/outbox/process": {
+      "post": {
+        "summary": "/api/v1/internal/integrations/sap/outbox/process",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/units": {
+      "get": {
+        "summary": "/api/v1/internal/units",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/units",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/units/ensure-defaults": {
+      "post": {
+        "summary": "/api/v1/internal/units/ensure-defaults",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/units/{unitId:guid}": {
+      "put": {
+        "summary": "/api/v1/internal/units/{unitId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/materials/{materialId:guid}": {
+      "put": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/materials/{materialId:guid}/barcodes": {
+      "get": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/barcodes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/barcodes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/materials/{materialId:guid}/barcodes/{barcodeId:guid}": {
+      "delete": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/barcodes/{barcodeId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/materials/{materialId:guid}/label.json": {
+      "get": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/label.json",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/materials/{materialId:guid}/label.png": {
+      "get": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/label.png",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/warehouses/{warehouseId:guid}": {
+      "get": {
+        "summary": "/api/v1/internal/warehouses/{warehouseId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "/api/v1/internal/warehouses/{warehouseId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "/api/v1/internal/warehouses/{warehouseId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/masters/lifecycle/warehouses/{warehouseId:guid}": {
+      "get": {
+        "summary": "/api/v1/internal/masters/lifecycle/warehouses/{warehouseId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/masters/lifecycle/locations/{locationId:guid}": {
+      "get": {
+        "summary": "/api/v1/internal/masters/lifecycle/locations/{locationId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/suppliers/{supplierId:guid}": {
+      "put": {
+        "summary": "/api/v1/internal/suppliers/{supplierId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/customers/{customerId:guid}": {
+      "put": {
+        "summary": "/api/v1/internal/customers/{customerId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/purchase-orders/{purchaseOrderId:guid}": {
+      "get": {
+        "summary": "/api/v1/internal/purchase-orders/{purchaseOrderId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/goods-receipts/{goodsReceiptId:guid}/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/goods-receipts/{goodsReceiptId:guid}/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/trade-terms": {
+      "put": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/trade-terms",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/confirm": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/confirm",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-returns/post": {
+      "post": {
+        "summary": "/api/v1/internal/sales-returns/post",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/transfers/post": {
+      "post": {
+        "summary": "/api/v1/internal/stock/transfers/post",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/location-transfers": {
+      "post": {
+        "summary": "/api/v1/internal/stock/location-transfers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/putaway": {
+      "post": {
+        "summary": "/api/v1/internal/stock/putaway",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/materials/{materialId:guid}/lots": {
+      "get": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/lots",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/adjustments/post": {
+      "post": {
+        "summary": "/api/v1/internal/stock/adjustments/post",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/movements/{movementId:guid}/reverse": {
+      "post": {
+        "summary": "/api/v1/internal/stock/movements/{movementId:guid}/reverse",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/movements": {
+      "get": {
+        "summary": "/api/v1/internal/stock/movements",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/reconcile": {
+      "post": {
+        "summary": "/api/v1/internal/stock/reconcile",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/purchase-orders/{purchaseOrderId:guid}/cancel-open": {
+      "post": {
+        "summary": "/api/v1/internal/purchase-orders/{purchaseOrderId:guid}/cancel-open",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/purchase-orders/{purchaseOrderId:guid}/close": {
+      "post": {
+        "summary": "/api/v1/internal/purchase-orders/{purchaseOrderId:guid}/close",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/cancel": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/cancel",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/close": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/close",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/reject": {
+      "post": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/reject",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/min-quantity": {
+      "put": {
+        "summary": "/api/v1/internal/stock/min-quantity",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/status": {
+      "put": {
+        "summary": "/api/v1/internal/stock/status",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/below-minimum": {
+      "get": {
+        "summary": "/api/v1/internal/stock/below-minimum",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/counts": {
+      "post": {
+        "summary": "/api/v1/internal/stock/counts",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/counts/{inventoryCountId:guid}/post": {
+      "post": {
+        "summary": "/api/v1/internal/stock/counts/{inventoryCountId:guid}/post",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/stock/counts/{inventoryCountId:guid}/discard": {
+      "post": {
+        "summary": "/api/v1/internal/stock/counts/{inventoryCountId:guid}/discard",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/reports/orders-by-status": {
+      "get": {
+        "summary": "/api/v1/internal/reports/orders-by-status",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/audit/entries/export": {
+      "get": {
+        "summary": "/api/v1/internal/audit/entries/export",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/audit/verify": {
+      "post": {
+        "summary": "/api/v1/internal/audit/verify",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/audit/checkpoints": {
+      "get": {
+        "summary": "/api/v1/internal/audit/checkpoints",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/audit/checkpoints",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/audit/retention": {
+      "get": {
+        "summary": "/api/v1/internal/audit/retention",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/purchase-orders/{purchaseOrderId:guid}/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/purchase-orders/{purchaseOrderId:guid}/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/sales-orders/{salesOrderId:guid}/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/sales-orders/{salesOrderId:guid}/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/deliveries/{deliveryId:guid}/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/deliveries/{deliveryId:guid}/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/reports/otif/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/reports/otif/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/reports/orders-by-status/pdf": {
+      "get": {
+        "summary": "/api/v1/internal/reports/orders-by-status/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/catalog": {
+      "get": {
+        "summary": "/api/v1/portal/catalog",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/warehouses": {
+      "get": {
+        "summary": "/api/v1/portal/warehouses",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/atp": {
+      "get": {
+        "summary": "/api/v1/portal/atp",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/sales-orders": {
+      "get": {
+        "summary": "/api/v1/portal/sales-orders",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/portal/sales-orders",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/invoices": {
+      "get": {
+        "summary": "/api/v1/portal/invoices",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/invoices/{invoiceId:guid}/pdf": {
+      "get": {
+        "summary": "/api/v1/portal/invoices/{invoiceId:guid}/pdf",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/registration/pow-challenge": {
+      "get": {
+        "summary": "/api/v1/portal/registration/pow-challenge",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portal/registration": {
+      "post": {
+        "summary": "/api/v1/portal/registration",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/registration-requests": {
+      "get": {
+        "summary": "/api/v1/internal/registration-requests",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/registration-requests/{requestId:guid}/approve": {
+      "post": {
+        "summary": "/api/v1/internal/registration-requests/{requestId:guid}/approve",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/registration-requests/{requestId:guid}/reject": {
+      "post": {
+        "summary": "/api/v1/internal/registration-requests/{requestId:guid}/reject",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/tax-codes": {
+      "get": {
+        "summary": "/api/v1/internal/studio/tax-codes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/tax-codes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/price-conditions": {
+      "get": {
+        "summary": "/api/v1/internal/studio/price-conditions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/price-conditions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/rma": {
+      "get": {
+        "summary": "/api/v1/internal/studio/rma",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/rma",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/rma/{rmaId:guid}/receive": {
+      "post": {
+        "summary": "/api/v1/internal/studio/rma/{rmaId:guid}/receive",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/credit-summary": {
+      "get": {
+        "summary": "/api/v1/internal/studio/credit-summary",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/framework-contracts": {
+      "get": {
+        "summary": "/api/v1/internal/studio/framework-contracts",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/framework-contracts",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/rfq": {
+      "get": {
+        "summary": "/api/v1/internal/studio/rfq",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/rfq",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/three-way-match": {
+      "get": {
+        "summary": "/api/v1/internal/studio/three-way-match",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/three-way-match",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/material-valuations": {
+      "get": {
+        "summary": "/api/v1/internal/studio/material-valuations",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/material-valuations",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/supplier-invoices": {
+      "get": {
+        "summary": "/api/v1/internal/studio/supplier-invoices",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/supplier-invoices",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/supplier-invoices/{invoiceId:guid}/journal": {
+      "post": {
+        "summary": "/api/v1/internal/studio/supplier-invoices/{invoiceId:guid}/journal",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/gl-accounts/seed-spain": {
+      "post": {
+        "summary": "/api/v1/internal/studio/gl-accounts/seed-spain",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/gl-accounts": {
+      "get": {
+        "summary": "/api/v1/internal/studio/gl-accounts",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/cost-centers": {
+      "get": {
+        "summary": "/api/v1/internal/studio/cost-centers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/cost-centers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/journals": {
+      "get": {
+        "summary": "/api/v1/internal/studio/journals",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/journals",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/journals/reconciliation": {
+      "get": {
+        "summary": "/api/v1/internal/studio/journals/reconciliation",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/boms": {
+      "get": {
+        "summary": "/api/v1/internal/studio/boms",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/boms",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/routes": {
+      "get": {
+        "summary": "/api/v1/internal/studio/routes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/routes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/production-orders": {
+      "get": {
+        "summary": "/api/v1/internal/studio/production-orders",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/production-orders",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/production-orders/{orderId:guid}/release": {
+      "post": {
+        "summary": "/api/v1/internal/studio/production-orders/{orderId:guid}/release",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/production-orders/{orderId:guid}/complete": {
+      "post": {
+        "summary": "/api/v1/internal/studio/production-orders/{orderId:guid}/complete",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/mrp/generate": {
+      "post": {
+        "summary": "/api/v1/internal/studio/mrp/generate",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/inspection-plans": {
+      "get": {
+        "summary": "/api/v1/internal/studio/inspection-plans",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/inspection-plans",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/quality-holds": {
+      "get": {
+        "summary": "/api/v1/internal/studio/quality-holds",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/quality-holds",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/quality-holds/{holdId:guid}/release": {
+      "post": {
+        "summary": "/api/v1/internal/studio/quality-holds/{holdId:guid}/release",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/quality-holds/{holdId:guid}/reject": {
+      "post": {
+        "summary": "/api/v1/internal/studio/quality-holds/{holdId:guid}/reject",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/quality-certificates": {
+      "get": {
+        "summary": "/api/v1/internal/studio/quality-certificates",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/quality-certificates",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/plants": {
+      "get": {
+        "summary": "/api/v1/internal/studio/plants",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/plants",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/plant-warehouses": {
+      "get": {
+        "summary": "/api/v1/internal/studio/plant-warehouses",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/plant-warehouses",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/user-org-context": {
+      "get": {
+        "summary": "/api/v1/internal/studio/user-org-context",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "/api/v1/internal/studio/user-org-context",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/approval-rules": {
+      "get": {
+        "summary": "/api/v1/internal/studio/approval-rules",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/approval-rules",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/approval-requests": {
+      "get": {
+        "summary": "/api/v1/internal/studio/approval-requests",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/approval-requests",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/approval-requests/{requestId:guid}/approve": {
+      "post": {
+        "summary": "/api/v1/internal/studio/approval-requests/{requestId:guid}/approve",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/approval-requests/{requestId:guid}/reject": {
+      "post": {
+        "summary": "/api/v1/internal/studio/approval-requests/{requestId:guid}/reject",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/integration-connectors": {
+      "get": {
+        "summary": "/api/v1/internal/studio/integration-connectors",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/integration-connectors",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/integration-inbox": {
+      "get": {
+        "summary": "/api/v1/internal/studio/integration-inbox",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/integration-inbox",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/integration-outbox": {
+      "get": {
+        "summary": "/api/v1/internal/studio/integration-outbox",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/integration-mappings": {
+      "get": {
+        "summary": "/api/v1/internal/studio/integration-mappings",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/integration-mappings",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/reports/otif": {
+      "get": {
+        "summary": "/api/v1/internal/studio/reports/otif",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/employees": {
+      "get": {
+        "summary": "/api/v1/internal/studio/employees",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/employees",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/employees/{employeeId:guid}": {
+      "put": {
+        "summary": "/api/v1/internal/studio/employees/{employeeId:guid}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/domain-events": {
+      "get": {
+        "summary": "/api/v1/internal/studio/domain-events",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/domain-events",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/plugins": {
+      "get": {
+        "summary": "/api/v1/internal/studio/plugins",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/plugins",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/plugins/{pluginId:guid}/invoke": {
+      "post": {
+        "summary": "/api/v1/internal/studio/plugins/{pluginId:guid}/invoke",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/studio/config-transport": {
+      "get": {
+        "summary": "/api/v1/internal/studio/config-transport",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api/v1/internal/studio/config-transport",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "/health/ready",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/hubs/operations": {
+      "get": {
+        "summary": "/hubs/operations",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/materials/{materialId:guid}/handling": {
+      "get": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/handling",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "/api/v1/internal/materials/{materialId:guid}/handling",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/locations/{locationId:guid}/handling": {
+      "get": {
+        "summary": "/api/v1/internal/locations/{locationId:guid}/handling",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "/api/v1/internal/locations/{locationId:guid}/handling",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/customers/{customerId:guid}/shelf-life": {
+      "put": {
+        "summary": "/api/v1/internal/customers/{customerId:guid}/shelf-life",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/cold-chain/sensors": {
+      "post": {
+        "summary": "/api/v1/internal/cold-chain/sensors",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/cold-chain/sensors/silent": {
+      "get": {
+        "summary": "/api/v1/internal/cold-chain/sensors/silent",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/cold-chain/readings": {
+      "post": {
+        "summary": "/api/v1/internal/cold-chain/readings",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/cold-chain/excursions": {
+      "get": {
+        "summary": "/api/v1/internal/cold-chain/excursions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/cold-chain/excursions/{excursionId:guid}/affected": {
+      "get": {
+        "summary": "/api/v1/internal/cold-chain/excursions/{excursionId:guid}/affected",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/cold-chain/excursions/{excursionId:guid}/disposition": {
+      "post": {
+        "summary": "/api/v1/internal/cold-chain/excursions/{excursionId:guid}/disposition",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/serials": {
+      "post": {
+        "summary": "/api/v1/internal/serials",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/internal/deliveries/{deliveryId:guid}/adr": {
+      "get": {
+        "summary": "/api/v1/internal/deliveries/{deliveryId:guid}/adr",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    }
+  }
+}

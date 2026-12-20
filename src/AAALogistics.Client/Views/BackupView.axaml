@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AAALogistics.Client.Views.BackupView"
+             x:CompileBindings="False">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,8">
+            <TextBlock Classes="page-title" Text="Copias" />
+            <TextBlock Classes="muted" TextWrapping="Wrap" Text="Copias del servidor. Crear exige el permiso de copias." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Classes="primary" Content="Actualizar" Click="OnRefresh" />
+                <Button Content="Crear copia" Click="OnCreate" />
+            </StackPanel>
+            <TextBlock x:Name="StatusText" Classes="error" TextWrapping="Wrap" />
+        </StackPanel>
+        <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Inicio" Binding="{Binding Started}" Width="180" />
+                <DataGridTextColumn Header="Archivo" Binding="{Binding FileName}" Width="*" />
+                <DataGridTextColumn Header="Estado" Binding="{Binding StatusText}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
